@@ -1105,7 +1105,7 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
 
   let lenis = null;
   if (!isTouch && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1.1, smoothWheel: true, syncTouch: false });
+    lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true, syncTouch: false });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -1126,6 +1126,47 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
 
   const start = () => {
     const mm = gsap.matchMedia();
+    // Pinned sections settle on each step instead of flying past:
+    // snap forward/back to the next resting label once the wheel or finger stops.
+    // Pinned sections settle on each step instead of flying past: once scrolling stops inside a pin,
+    // glide to the next resting label in the direction of travel. Desktop glides through Lenis;
+    // touch glides with a short tween, only after the finger lifts and momentum ends.
+    {
+      const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const proxy = { y: 0 };
+      let settleT = 0, snapping = false, tween = null, touching = false, lastY = scrollY, dir = 1;
+      const getY = () => lenis ? lenis.scroll : scrollY;
+      const done = () => { snapping = false; lastY = getY(); };
+      const glide = (target, dist) => {
+        const d = Math.min(1, .45 + dist / 1600);
+        snapping = true;
+        if (lenis) { lenis.scrollTo(target, { duration: d, easing: ease, onComplete: done }); setTimeout(done, d * 1000 + 300); return; }
+        proxy.y = scrollY;
+        tween = gsap.to(proxy, { y: target, duration: d, ease: 'power3.inOut', onUpdate: () => window.scrollTo(0, proxy.y), onComplete: done, onInterrupt: done });
+      };
+      const settle = () => {
+        if (snapping || touching) return;
+        const y = getY();
+        const st = ScrollTrigger.getAll().find(t => t.vars.id && t.vars.id.startsWith('pin-') && y > t.start + 2 && y < t.end - 2);
+        if (!st) return;
+        const a = st.animation, D = a.duration(), span = st.end - st.start;
+        const stops = Object.values(a.labels).map(v => st.start + v / D * span).sort((m, n) => m - n);
+        const ahead = dir > 0 ? stops.find(v => v > y + 4) : stops.slice().reverse().find(v => v < y - 4);
+        const target = ahead === undefined ? (dir > 0 ? st.end : st.start) : ahead;
+        const dist = Math.abs(target - y); if (dist >= 3) glide(target, dist);
+      };
+      const onScroll = () => {
+        if (snapping) return;
+        const y = getY(); if (y !== lastY) dir = y > lastY ? 1 : -1; lastY = y;
+        clearTimeout(settleT); settleT = setTimeout(settle, lenis ? 150 : 220);
+      };
+      if (lenis) lenis.on('scroll', onScroll);
+      else {
+        addEventListener('scroll', onScroll, { passive: true });
+        addEventListener('touchstart', () => { touching = true; if (tween) tween.kill(); }, { passive: true });
+        addEventListener('touchend', () => { touching = false; clearTimeout(settleT); settleT = setTimeout(settle, 220); }, { passive: true });
+      }
+    }
 
     /* --- Pinned: the gap (founder lines, one at a time) --- */
     const gap = $('#gap'); gap.classList.add('anim');
@@ -1133,12 +1174,16 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
     gsap.set(lines, { autoAlpha: 0, yPercent: -50, y: 40 });
     const gtl = gsap.timeline({ defaults: { ease: 'power2.out' } });
     const gStarts = [];
+    gtl.addLabel('g-start', 0);
     lines.forEach((li, i) => {
       gStarts.push(gtl.duration());
       gtl.to(li, { autoAlpha: 1, y: 0, duration: .3 });
-      gtl.to({}, { duration: i === lines.length - 1 ? .4 : .55 });
+      const hold = i === lines.length - 1 ? .5 : .7;
+      gtl.addLabel('g' + i, gtl.duration() + hold / 2);   // resting point: line fully on screen
+      gtl.to({}, { duration: hold });
       if (i < lines.length - 1) gtl.to(li, { autoAlpha: 0, y: -40, duration: .26, ease: 'power2.in' });
     });
+    gtl.addLabel('g-end', gtl.duration());
     const gapNum = $('#gapNum'), gapBar = $('#gapBar');
     // Driven by the timeline itself so the counter matches what's on screen even while scrub catches up
     gtl.eventCallback('onUpdate', () => {
@@ -1150,10 +1195,10 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
       gapBar.style.transform = 'scaleX(' + p + ')';
     });
     mm.add({ d: '(min-width: 861px)', m: '(max-width: 860px)' }, ctx => {
-      const per = ctx.conditions.d ? .8 : .6;
+      const per = ctx.conditions.d ? 1 : .8;
       ScrollTrigger.create({
         trigger: gap, start: 'top top', end: () => '+=' + innerHeight * lines.length * per,
-        pin: true, scrub: .6, animation: gtl, invalidateOnRefresh: true
+        id: 'pin-gap', pin: true, scrub: .8, animation: gtl, invalidateOnRefresh: true
       });
     });
 
@@ -1172,12 +1217,15 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
     gsap.set(steps.slice(1), { autoAlpha: 0, y: 30 });
     const ptl = gsap.timeline({ defaults: { ease: 'power2.out' } });
     const starts = [];
+    ptl.addLabel('p-start', 0);
     steps.forEach((s, i) => {
       if (i > 0) ptl.to(s, { autoAlpha: 1, y: 0, duration: .3 });
       starts.push(ptl.duration() - (i > 0 ? .3 : 0));
-      ptl.to({}, { duration: .6 });
+      ptl.addLabel('p' + i, ptl.duration() + .35);  // resting point: step fully on screen
+      ptl.to({}, { duration: .7 });
       if (i < steps.length - 1) ptl.to(s, { autoAlpha: 0, y: -30, duration: .25, ease: 'power2.in' });
     });
+    ptl.addLabel('p-end', ptl.duration());
     ptl.fromTo('#railFill', { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: ptl.duration() }, 0);
     let active = -1;
     const setActive = (i) => {
@@ -1192,10 +1240,10 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
       setActive(i);
     });
     mm.add({ d: '(min-width: 861px)', m: '(max-width: 860px)' }, ctx => {
-      const per = ctx.conditions.d ? .75 : .6;
+      const per = ctx.conditions.d ? .95 : .8;
       ScrollTrigger.create({
         trigger: proc, start: 'top top', end: () => '+=' + innerHeight * steps.length * per,
-        pin: true, scrub: .6, animation: ptl, invalidateOnRefresh: true
+        id: 'pin-how', pin: true, scrub: .8, animation: ptl, invalidateOnRefresh: true
       });
     });
     }
