@@ -1105,7 +1105,7 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
 
   let lenis = null;
   if (!isTouch && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true, syncTouch: false });
+    lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true, syncTouch: false });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -1126,10 +1126,8 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
 
   const start = () => {
     const mm = gsap.matchMedia();
-    // Pinned sections settle on each step instead of flying past:
-    // snap forward/back to the next resting label once the wheel or finger stops.
     // Pinned sections settle on each step instead of flying past: once scrolling stops inside a pin,
-    // glide to the next resting label in the direction of travel. Desktop glides through Lenis;
+    // glide to the nearest resting label (or the next one, if already well past it in the direction of travel). Desktop glides through Lenis;
     // touch glides with a short tween, only after the finger lifts and momentum ends.
     {
       const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -1151,8 +1149,10 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
         if (!st) return;
         const a = st.animation, D = a.duration(), span = st.end - st.start;
         const stops = Object.values(a.labels).map(v => st.start + v / D * span).sort((m, n) => m - n);
-        const ahead = dir > 0 ? stops.find(v => v > y + 4) : stops.slice().reverse().find(v => v < y - 4);
-        const target = ahead === undefined ? (dir > 0 ? st.end : st.start) : ahead;
+        let k = 0; for (let j = 1; j < stops.length; j++) if (Math.abs(stops[j] - y) < Math.abs(stops[k] - y)) k = j;
+        const next = stops[k + dir];
+        if (next !== undefined && (y - stops[k]) * dir > Math.abs(next - stops[k]) * .3) k += dir;
+        const target = stops[k];
         const dist = Math.abs(target - y); if (dist >= 3) glide(target, dist);
       };
       const onScroll = () => {
@@ -1178,7 +1178,7 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
     lines.forEach((li, i) => {
       gStarts.push(gtl.duration());
       gtl.to(li, { autoAlpha: 1, y: 0, duration: .3 });
-      const hold = i === lines.length - 1 ? .5 : .7;
+      const hold = i === lines.length - 1 ? .8 : 1.3;
       gtl.addLabel('g' + i, gtl.duration() + hold / 2);   // resting point: line fully on screen
       gtl.to({}, { duration: hold });
       if (i < lines.length - 1) gtl.to(li, { autoAlpha: 0, y: -40, duration: .26, ease: 'power2.in' });
@@ -1195,10 +1195,10 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
       gapBar.style.transform = 'scaleX(' + p + ')';
     });
     mm.add({ d: '(min-width: 861px)', m: '(max-width: 860px)' }, ctx => {
-      const per = ctx.conditions.d ? 1 : .8;
+      const per = ctx.conditions.d ? 1.1 : .9;
       ScrollTrigger.create({
         trigger: gap, start: 'top top', end: () => '+=' + innerHeight * lines.length * per,
-        id: 'pin-gap', pin: true, scrub: .8, animation: gtl, invalidateOnRefresh: true
+        id: 'pin-gap', pin: true, scrub: lenis ? true : .4, animation: gtl, invalidateOnRefresh: true
       });
     });
 
@@ -1221,8 +1221,8 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
     steps.forEach((s, i) => {
       if (i > 0) ptl.to(s, { autoAlpha: 1, y: 0, duration: .3 });
       starts.push(ptl.duration() - (i > 0 ? .3 : 0));
-      ptl.addLabel('p' + i, ptl.duration() + .35);  // resting point: step fully on screen
-      ptl.to({}, { duration: .7 });
+      ptl.addLabel('p' + i, ptl.duration() + .6);  // resting point: step fully on screen
+      ptl.to({}, { duration: 1.2 });
       if (i < steps.length - 1) ptl.to(s, { autoAlpha: 0, y: -30, duration: .25, ease: 'power2.in' });
     });
     ptl.addLabel('p-end', ptl.duration());
@@ -1240,10 +1240,10 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
       setActive(i);
     });
     mm.add({ d: '(min-width: 861px)', m: '(max-width: 860px)' }, ctx => {
-      const per = ctx.conditions.d ? .95 : .8;
+      const per = ctx.conditions.d ? 1.1 : .9;
       ScrollTrigger.create({
         trigger: proc, start: 'top top', end: () => '+=' + innerHeight * steps.length * per,
-        id: 'pin-how', pin: true, scrub: .8, animation: ptl, invalidateOnRefresh: true
+        id: 'pin-how', pin: true, scrub: lenis ? true : .4, animation: ptl, invalidateOnRefresh: true
       });
     });
     }
