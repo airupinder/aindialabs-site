@@ -6,14 +6,14 @@
 <title>AI Studio — Bring us a problem. Leave with working AI.</title>
 <meta name="claude:search" content="Draft marketing website for AI Studio, an AI consulting and build studio for founders. Visitors see how a business problem becomes a working AI tool in about a week, compare options, try a weekly pricing calculator and book a 45-minute call. Dark and bone sections with electric lime accents, scroll-pinned sequences and a hero of floating AI terms. Landing page, consulting site, agency homepage.">
 
-<meta name="description" content="AI Studio builds working AI tools for founders in about a week. Consultation and build are free — you pay only what the AI costs to run, plus 20%.">
+<meta name="description" content="AI Studio builds working AI tools for founders in about a week. Consultation and build are free — you pay only what the AI costs to run, plus 15%.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0D0D0B">
-<link rel="canonical" href="https://aindialabs.com/">
+<link rel="canonical" href="https://aiindialabs.com/">
 <meta property="og:title" content="AI Studio — Bring us a problem. Leave with working AI.">
-<meta property="og:description" content="We build it free. You pay what it costs to run, plus 20%. Book a 45-minute call.">
+<meta property="og:description" content="We build it free. You pay what it costs to run, plus 15%. Book a 45-minute call.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://aindialabs.com/">
+<meta property="og:url" content="https://aiindialabs.com/">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,7 +120,7 @@ h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 700; line-height: 1.
 .light .accent { color: var(--lime-ink); }
 .motion .split { visibility: hidden; }
 
-/* Placeholders — dashed so the cofounder can spot every gap */
+/* Placeholders — dashed so the partners can spot every gap */
 .ph {
   border: 1px dashed currentColor; border-radius: 6px; padding: 0 4px;
   background: var(--lime-soft);
@@ -437,7 +437,10 @@ input[type=range]:focus-visible { outline: 2px solid var(--lime-ink); outline-of
 .team { display: grid; gap: 16px; margin-top: 56px; }
 @media (min-width: 760px) { .team { grid-template-columns: 1fr 1fr; } }
 .person { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 20px; align-items: start; background: var(--paper); border: 1px solid var(--bone-line); border-radius: var(--radius); padding: 24px; }
-.avatar { width: 96px; height: 96px; border-radius: 12px; border: 1px dashed var(--l-1); display: grid; place-items: center; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; color: var(--l-1); text-transform: uppercase; text-align: center; background: var(--bone); }
+.avatar { width: 96px; height: 96px; border-radius: 12px; display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; font-size: 32px; letter-spacing: -.04em; color: var(--lime); background: var(--ink); }
+.person .creds { margin: 0 0 12px; font-family: var(--f-mono); font-size: 13px; letter-spacing: .04em; color: var(--l-1); }
+.person .li { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--lime-ink); cursor: pointer; }
+.person .li:focus-visible { outline: 2px solid var(--lime-ink); outline-offset: 4px; border-radius: 4px; }
 .person h3 { margin-bottom: 4px; }
 .person .role { font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--lime-ink); margin: 0 0 12px; }
 .person p { margin: 0; color: var(--l-2); font-size: 16px; }
@@ -543,7 +546,7 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
 
     <div class="hero-grid">
       <div>
-        <p class="lede">We scope it with you, build it in about a week, and train your team to use it. Consultation and build cost <b style="color:var(--d-3)">₹0</b> — you pay only what the AI costs to run, plus 20%.</p>
+        <p class="lede">We scope it with you, build it in about a week, and train your team to use it. Consultation and build cost <b style="color:var(--d-3)">₹0</b> — you pay only what the AI costs to run, plus 15%.</p>
         <div class="hero-ctas">
           <a class="btn btn-lime magnetic ph-link" href="#book" data-ph="The 45-minute booking link (Calendly) goes here.">Book a 45-min call<svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn-ghost magnetic" href="#pricing">See how pricing works</a>
@@ -564,7 +567,7 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
       <li><b>₹0</b><span>Consultation &amp; build</span></li>
       <li><b>~7 days</b><span>Problem to product</span></li>
       <li><b>45 min</b><span>First call · +15 if needed</span></li>
-      <li><b>+20%</b><span>On running cost, billed weekly</span></li>
+      <li><b>+15%</b><span>On running cost, billed weekly</span></li>
     </ul>
   </div>
 </section>
@@ -645,7 +648,7 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
         <li class="step" data-day="+">
           <span class="d">After · Support</span>
           <h3>We stay on it.</h3>
-          <p>Fixes, tweaks and questions are free for the first <span class="ph">[N] weeks</span> after go-live. After that you just get a weekly, itemised bill.</p>
+          <p>Fixes, tweaks and questions are free for the first 4 weeks after go-live. After that you just get a weekly, itemised bill.</p>
           <p class="get">You get → <b>free support, then a bill you can check line by line</b></p>
         </li>
       </ol>
@@ -708,16 +711,16 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
 <section class="pricing dark sec" id="pricing" aria-labelledby="price-h">
   <div class="wrap">
     <p class="eyebrow">Pricing</p>
-    <h2 id="price-h" class="split">We build it free. You pay what it costs to run — <span class="accent">plus 20%.</span></h2>
+    <h2 id="price-h" class="split">We build it free. You pay what it costs to run — <span class="accent">plus 15%.</span></h2>
 
     <div class="pricing-grid">
       <div>
-        <p class="lede" style="margin-top:0">No retainer, no project fee, no licences. Once your tool is live, the AI behind it costs something to run — mostly per use. We pass that cost on at exactly what we're charged, add 20%, and bill you weekly.</p>
+        <p class="lede" style="margin-top:0">No retainer, no project fee, no licences. Once your tool is live, the AI behind it costs something to run — mostly per use. We pass that cost on at exactly what we're charged, add 15%, and bill you weekly.</p>
         <ul class="rules" style="margin-top:32px">
           <li><span>Consultation &amp; problem statement</span><b>₹0</b></li>
           <li><span>Mockups, build &amp; deployment</span><b>₹0</b></li>
           <li><span>Team training</span><b>₹0</b></li>
-          <li class="hl"><span>Once live: running cost + 20%, weekly</span><b>×1.2</b></li>
+          <li class="hl"><span>Once live: running cost + 15%, weekly</span><b>×1.15</b></li>
         </ul>
       </div>
 
@@ -732,11 +735,11 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
           <li class="zero"><span>Consultation &amp; mockups</span><b>₹0</b></li>
           <li class="zero"><span>Build, deploy &amp; training</span><b>₹0</b></li>
           <li><span>AI running cost (at cost, itemised)</span><b id="lRun">₹10,000</b></li>
-          <li><span>Studio fee (20% of running cost)</span><b id="lFee">₹2,000</b></li>
-          <li class="zero"><span>Support (first <span class="ph">[N] weeks</span>)</span><b>₹0</b></li>
+          <li><span>Studio fee (15% of running cost)</span><b id="lFee">₹1,500</b></li>
+          <li class="zero"><span>Support (first 4 weeks)</span><b>₹0</b></li>
         </ul>
-        <div class="total"><span>Total this week</span><b id="lTotal">₹12,000</b></div>
-        <p class="permonth">≈ <span id="lMonth">₹52,000</span> a month</p>
+        <div class="total"><span>Total this week</span><b id="lTotal">₹11,500</b></div>
+        <p class="permonth">≈ <span id="lMonth">₹49,800</span> a month</p>
       </div>
     </div>
 
@@ -747,7 +750,7 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
       </details>
       <details>
         <summary>What exactly is “running cost”?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-        <p>What the AI models and hosting charge to run your tool, mostly per use. Every weekly bill shows the provider's line items, so the 20% is always 20% of a number you can check.</p>
+        <p>What the AI models and hosting charge to run your tool, mostly per use. Every weekly bill shows the provider's line items, so the 15% is always 15% of a number you can check.</p>
       </details>
       <details>
         <summary>What if usage — and the bill — keeps growing?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
@@ -755,11 +758,11 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
       </details>
       <details>
         <summary>What if we want to run it ourselves later?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-        <p>You can. <span class="ph">[Handover terms to be decided — e.g. we hand over the code and setup after X weeks]</span></p>
+        <p>No buy-out, no exit fee. The tool keeps running for as long as your team uses it, and you keep paying only its running cost plus 15%. Stop using it and the bill stops.</p>
       </details>
       <details>
         <summary>How long is support free?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-        <p>For the first <span class="ph">[N] weeks</span> after go-live — fixes, tweaks and questions included.</p>
+        <p>For the first 4 weeks after go-live — fixes, tweaks and questions included.</p>
       </details>
       <details>
         <summary>Is my business data safe with you?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
@@ -862,22 +865,26 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
 <section class="people light sec" id="team" aria-labelledby="team-h">
   <div class="wrap">
     <p class="eyebrow">Who's behind the studio</p>
-    <h2 id="team-h" class="split">The people you'll actually work with.</h2>
+    <h2 id="team-h" class="split">The partners you'll actually work with.</h2>
     <div class="team">
       <article class="person" data-reveal>
-        <div class="avatar">Photo</div>
+        <div class="avatar" aria-hidden="true">AM</div>
         <div>
-          <h3><span class="ph">[Cofounder 1 name]</span></h3>
-          <p class="role"><span class="ph">[Role]</span></p>
-          <p><span class="ph">[One line on background — what you've built or run before]</span></p>
+          <h3>Ashish Mishra</h3>
+          <p class="role">Partner · AI builds</p>
+          <p class="creds">IIT Kharagpur</p>
+          <p>Built Krishi Network from zero to 4.8 million farmers. At Ninjacart, shipped one of India's first production RAG systems — a WhatsApp agronomy bot answering farmers at scale.</p>
+          <a class="li" href="https://www.linkedin.com/in/ashishmishra3/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> profile of Ashish Mishra (opens in a new tab)</span></a>
         </div>
       </article>
       <article class="person" data-reveal>
-        <div class="avatar">Photo</div>
+        <div class="avatar" aria-hidden="true">RA</div>
         <div>
-          <h3><span class="ph">[Cofounder 2 name]</span></h3>
-          <p class="role"><span class="ph">[Role]</span></p>
-          <p><span class="ph">[One line on background — what you've built or run before]</span></p>
+          <h3>Rupinder Aulakh</h3>
+          <p class="role">Partner · Operations &amp; growth</p>
+          <p class="creds">NIT Jalandhar</p>
+          <p>Early-stage operator across health, agri and consumer — OYO, Healthians' core team, then heading e-commerce at Punjab Agri Export and network growth at HFN (3.5 million farmers, 10,000 field agents).</p>
+          <a class="li" href="https://www.linkedin.com/in/rpsingha/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> profile of Rupinder Aulakh (opens in a new tab)</span></a>
         </div>
       </article>
     </div>
@@ -970,7 +977,7 @@ footer { border-top: 1px solid var(--ink-line); padding: 48px 0 32px; overflow: 
     run.style.setProperty('--p', ((v - min) / (max - min) * 100) + '%');
     run.setAttribute('aria-valuetext', rupee(v) + ' per week');
     out.label.textContent = rupee(v);
-    const target = { run: v, fee: v * 0.2, total: v * 1.2, month: v * 1.2 * 52 / 12 };
+    const target = { run: v, fee: v * 0.15, total: v * 1.15, month: v * 1.15 * 52 / 12 };
     // Exact values on every input — a bill should never show an in-between number
     Object.assign(st, target); paint();
   };
